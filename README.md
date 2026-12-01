@@ -1,6 +1,6 @@
 # Brimdal IT — Homepage
 
-A static, production-ready one-page homepage for **Brimdal IT** (Bergen, Norway), built with semantic HTML5, modern CSS, and lightweight vanilla JavaScript (Lenis + GSAP ScrollTrigger). Zero frameworks, zero build step, Dark Mode default with full Light Mode toggle, strict adherence to the three-colour brand system (`#1B2A4A`, `#F26B21`, `#FAFAFA`), single font family (`Schibsted Grotesk`), and 100% verbatim copy from the brief.
+A static, production-ready one-page homepage for **Brimdal IT** (Bergen, Norway), built with semantic HTML5, modern CSS, and lightweight vanilla JavaScript (Lenis + GSAP ScrollTrigger). Zero frameworks, zero build step, strict adherence to the three-colour brand system (`#1B2A4A`, `#F26B21`, `#FAFAFA`) in an alternating Navy ↔ White section rhythm, single font family (`Schibsted Grotesk`), and 100% verbatim copy from the brief.
 
 **Live URL (Vercel):** `https://<your-project>.vercel.app` *(update once deployed)*
 

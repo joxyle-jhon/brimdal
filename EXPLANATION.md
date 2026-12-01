@@ -10,9 +10,8 @@ A static, production-ready, responsive one-page homepage for **Brimdal IT** (a B
 
 ### Key Outcomes
 - **100% Verbatim Copy:** All 26 text strings from the brief appear word-for-word in the exact section order, verified mechanically with a Python diff script (`ALL PASS`).
-- **Strict Brand Palette & Single Font:** Built exclusively from Navy (`#1B2A4A`), Beacon Orange (`#F26B21`), and White (`#FAFAFA`), set in a single Norwegian humanist grotesque typeface — **Schibsted Grotesk** (`400`, `400i`, `600`, `700`, `900`, SIL OFL 1.1).
-- **Dark Mode Default + Full Light Mode:** Opens in Deep Navy Dark Mode by default, with a live Sun/Moon toggle that cleanly alternates surfaces, buttons, corner accents, icons, and the Hero canvas into Light Mode while maintaining WCAG AA/AAA contrast.
-- **Responsive Across All Devices:** Audited at `360px`, `390px`, `768px`, `1024px`, and `1440px` with zero horizontal overflow, a redesigned theme-adaptive mobile navigation view (`01`–`04` card rows + bottom CTA), staggered 2-column mobile stats, and cross-device scroll slides.
+- **Strict 3-Colour Alternating Rhythm & Single Font:** Built strictly from the three brand colours ONLY — Navy (`#1B2A4A`), Beacon Orange (`#F26B21`), and White (`#FAFAFA`) — with zero extra hex codes, zero greys, and zero `rgba()`. Sections alternate cleanly between Navy and White (`Hero` Navy → `The Problem` White → `What we do` Navy → `Three steps` White → `What clients say` Navy → `About us` White → `Contact & Footer` Navy). Set in a single Norwegian humanist grotesque typeface — **Schibsted Grotesk** (`400`, `400i`, `600`, `700`, `900`, SIL OFL 1.1).
+- **Responsive Across All Devices:** Audited at `360px`, `390px`, `768px`, `1024px`, and `1440px` with zero horizontal overflow, a redesigned mobile navigation view (`01`–`04` card rows + bottom CTA), staggered 2-column mobile stats, and cross-device scroll slides.
 - **Technical SEO & Social Sharing Ready:** Includes canonical link, robots directives, geo metadata (`NO-46` / `Bergen`), Schema.org JSON-LD `@graph` (`ITService`, `LocalBusiness`, `OfferCatalog`, client `Review`), `robots.txt`, `sitemap.xml`, a transparent Orange-circle favicon (`assets/favicon.svg`), and a crisp `1200×630` social thumbnail (`assets/og-image.png`).
 
 ---
@@ -44,14 +43,13 @@ Brimdal IT's audience is small-business owners who know they need to move to the
 
 ### Honest Accessibility & Contrast Engineering
 Strict 3-colour palettes introduce a well-known WCAG trap: pure `#F26B21` Orange on `#FAFAFA` White (and White text on Orange buttons) only scores **2.92:1** (fails WCAG AA).
-- **Dark Mode buttons:** Deep Navy `#1B2A4A` text on `#F26B21` Orange fill = **4.67:1 (AA pass)**.
-- **Light Mode buttons:** Deep Navy `#1B2A4A` fill with `#FAFAFA` White text = **13.6:1 (AAA pass)**, flipping to Orange/Navy on hover.
-- **Light Mode Orange typography:** Derived strictly from our brand palette using `color-mix(in srgb, #F26B21 82%, #1B2A4A 18%)` (~**4.9:1 AA pass** on `#FAFAFA`), preserving warm Brimdal Orange typographic contrast across Light Mode without failing readability.
+- **Navy sections (`Hero`, `What we do`, `What clients say`, `Contact`):** `#FAFAFA` body text (**13.6:1 AAA**), `#F26B21` Orange emphasis & display accents (**4.67:1 AA**), and `#1B2A4A` Navy text on `#F26B21` Orange buttons (**4.67:1 AA**).
+- **White sections (`The Problem`, `Three steps`, `About us`):** `#1B2A4A` Navy typography, crisp `1.5px solid #1B2A4A` card frames, and `#1B2A4A` shields/badges (**13.6:1 AAA**), using `#F26B21` Orange strictly for non-text icons, checkmarks inside Navy shields, and progress indicators so no unreadable Orange text ever sits on White.
 - **Motion & Keyboard Accessibility:** All motion respects `prefers-reduced-motion: reduce`, includes a keyboard-only `"Skip to main content"` link, semantic landmarks, and `44px+` mobile touch targets.
 
-### Documented Deviations & Trade-Offs
-- **Subtle Tonal Surface Steps:** Alternating sections use a quiet single-hue tonal step (`#14203A` in Dark Mode; `color-mix(in srgb, #FAFAFA 91%, #1B2A4A 9%)` in Light Mode) derived from the brand Navy/White to separate sections cleanly without harsh divider lines or foreign colours.
-- **Solid Surfaces Over Glassmorphism:** Replaced translucent frosted cards with crisp solid Navy/White architectural cards and signature bottom-right corner circles (Orange in Dark Mode, Navy in Light Mode) for cleaner contrast and better scroll performance.
+### Documented Decisions & Trade-Offs
+- **No Unrequested Theme Toggle:** Removed an earlier Dark/Light theme switcher to stay 100% faithful to the brief's scope and strict 3-colour system, using a balanced alternating Navy ↔ White section rhythm instead.
+- **Solid Architectural Surfaces Over Glassmorphism:** Used crisp solid `#1B2A4A` / `#FAFAFA` cards with clean hairline borders and signature bottom-right corner circles (Orange on Navy sections, Navy on White sections) for maximum contrast and smooth scroll performance.
 - **Logo Placeholder:** `assets/brimdal-logo.svg` (and the matching inline `Schibsted Grotesk` SVG wordmark in `index.html`) serves as a faithful placeholder because the official logo file was not bundled in the initial folder. It can be swapped directly for the official file before final production launch.
 
 ---
