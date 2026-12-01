@@ -12,30 +12,7 @@
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* 1. Light & Dark Theme Switcher (Dark Mode is always default on load) */
-  const themeToggle = document.querySelector('[data-theme-toggle]');
-
-  const applyTheme = (theme) => {
-    document.documentElement.setAttribute('data-theme', theme);
-    if (themeToggle) {
-      const isDark = theme === 'dark';
-      themeToggle.setAttribute('aria-pressed', String(isDark));
-      themeToggle.setAttribute(
-        'aria-label',
-        isDark ? 'Switch to light mode' : 'Switch to dark mode'
-      );
-    }
-  };
-
-  if (themeToggle) {
-    applyTheme('dark');
-    themeToggle.addEventListener('click', () => {
-      const cur = document.documentElement.getAttribute('data-theme') || 'dark';
-      applyTheme(cur === 'dark' ? 'light' : 'dark');
-    });
-  }
-
-  /* 2. Lenis Smooth Scroll Synced with GSAP Ticker */
+  /* 1. Lenis Smooth Scroll Synced with GSAP Ticker */
   let lenis = null;
   const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
 
@@ -285,15 +262,15 @@
     };
 
     const drawScene = (time) => {
-      const isDark = (document.documentElement.getAttribute('data-theme') || 'dark') === 'dark';
-      const ink = isDark ? '#FAFAFA' : '#1B2A4A';
-      const bg = isDark ? '#1B2A4A' : '#FAFAFA';
+      // Strict 3-colour palette on Dark Navy Hero (#1B2A4A, #FAFAFA, #F26B21)
+      const ink = '#FAFAFA';
+      const bg = '#1B2A4A';
       const deviceDot = '#F26B21';
-      const cloudFill = isDark ? '#F26B21' : '#1B2A4A';
-      const cloudRing = isDark ? '#FAFAFA' : '#1B2A4A';
-      const shieldStroke = isDark ? '#1B2A4A' : '#F26B21';
+      const cloudFill = '#F26B21';
+      const cloudRing = '#FAFAFA';
+      const shieldStroke = '#1B2A4A';
       const packetColor = '#F26B21';
-      const frameStroke = isDark ? '#FAFAFA' : '#1B2A4A';
+      const frameStroke = '#FAFAFA';
 
       ctx.clearRect(0, 0, W, H);
       const t = prefersReducedMotion ? 0 : time;
@@ -356,8 +333,8 @@
       // Draw sculpted central Cloud (static outer ring is Navy in Light Mode, emitting sync pulse is Orange)
       drawCloud(cloudX, cloudY, cloudRing, cloudFill, shieldStroke, packetColor);
 
-      // Draw crisp device endpoints (status dots stay Beacon Orange; hovered Light tile flips icon to Orange on Navy)
-      const highlightIcon = isDark ? '#1B2A4A' : '#F26B21';
+      // Draw crisp device endpoints
+      const highlightIcon = '#1B2A4A';
       pts.forEach(({ d, x, y, hovered }) => {
         drawDeviceIcon(d.type, x, y, ink, bg, frameStroke, cloudFill, highlightIcon, deviceDot, hovered || d.flash > 0.35);
       });
@@ -368,9 +345,6 @@
     };
 
     requestAnimationFrame(drawScene);
-    if (prefersReducedMotion && themeToggle) {
-      themeToggle.addEventListener('click', () => requestAnimationFrame(drawScene));
-    }
   }
 
   /* 4. GSAP ScrollTrigger Choreography (Purposeful Motion Only) */

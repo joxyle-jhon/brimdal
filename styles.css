@@ -1,21 +1,20 @@
 /* ==========================================================================
-   Brimdal IT — Unslopped Nordic Design System (guided by heydamir/unslop)
-   - Unified Dark Mode: ALL section backgrounds in Deep Navy (#1B2A4A)
-   - Unified Light Mode: ALL section backgrounds in Crisp White (#FAFAFA)
-   - Strict 3-colour palette ONLY (#1B2A4A, #FAFAFA, #F26B21 — zero greys/rgba)
+   Brimdal IT — Strict 3-Colour Alternating Design System
+   - Strictly 3 colours ONLY: Navy (#1B2A4A), Orange (#F26B21), White (#FAFAFA)
+   - Alternating section rhythm: Dark (#1B2A4A) <-> Light (#FAFAFA)
    - Single font family ONLY: Schibsted Grotesk (400, 400i, 600, 700, 900)
-   - Quiet chrome, calm text space, ONE architectural bright focal moment
+   - Zero extra hex codes, zero greys, zero rgba()
    ========================================================================== */
 
 :root {
-  /* Strict Brand Tokens */
+  /* Strict 3-Colour Brand Tokens */
   --color-navy: #1B2A4A;
   --color-orange: #F26B21;
   --color-white: #FAFAFA;
 
-  /* Dark Mode (Default — All Navy, subtle deeper navy step on alternating sections) */
+  /* Default (Dark Navy Section Tokens) */
   --bg: var(--color-navy);
-  --bg-step: #14203A;
+  --bg-step: var(--color-navy);
   --bg-alt: var(--color-white);
   --fg: var(--color-white);
   --fg-alt: var(--color-navy);
@@ -26,27 +25,36 @@
   /* Single Font Family */
   --font: 'Schibsted Grotesk', sans-serif;
 
-  /* Layout & Consistent Machined Shape System (IT precision — not harsh 0px, not bubbly 2xl) */
+  /* Layout & Consistent Machined Shape System */
   --max-w: 84rem;
   --gutter: clamp(1.25rem, 4vw, 3.5rem);
   --header-h: 4.25rem;
   --radius-panel: 12px;
   --radius-pill: 9999px;
 
-  /* Single Easing Curve (unslop motion discipline) */
+  /* Single Easing Curve */
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Light Mode — All White, crisp alternating cool-white step + AA-compliant Brimdal Orange accents */
-[data-theme="light"] {
+/* Scoped Alternating Section Themes */
+.scene--dark {
+  --bg: var(--color-navy);
+  --bg-step: var(--color-navy);
+  --bg-alt: var(--color-white);
+  --fg: var(--color-white);
+  --fg-alt: var(--color-navy);
+  --line: var(--color-white);
+  --italic-color: var(--color-orange);
+}
+
+.scene--light {
   --bg: var(--color-white);
-  --bg-step: color-mix(in srgb, var(--color-white) 91%, var(--color-navy) 9%);
+  --bg-step: var(--color-white);
   --bg-alt: var(--color-navy);
   --fg: var(--color-navy);
   --fg-alt: var(--color-white);
-  --line: color-mix(in srgb, var(--color-navy) 18%, transparent);
-  /* Deepened Brimdal Orange (82% #F26B21 + 18% #1B2A4A = ~4.9:1 WCAG AA on #FAFAFA) */
-  --italic-color: color-mix(in srgb, var(--color-orange) 82%, var(--color-navy) 18%);
+  --line: var(--color-navy);
+  --italic-color: var(--color-navy);
 }
 
 /* ==========================================================================
@@ -182,13 +190,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   color: var(--fg-alt);
 }
 
-/* Light Mode Buttons: Deep Navy (#1B2A4A) fill + Crisp White (#FAFAFA) text (13.6:1 AAA) */
-[data-theme="light"] .cta-pill {
+/* Light Sections CTA: Deep Navy (#1B2A4A) fill + Crisp White (#FAFAFA) text (13.6:1 AAA) */
+.scene--light .cta-pill {
   background-color: var(--color-navy);
   color: var(--color-white);
 }
 
-[data-theme="light"] .cta-pill:hover {
+.scene--light .cta-pill:hover {
   background-color: var(--accent);
   color: var(--color-navy);
 }
@@ -298,10 +306,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 
 .circle-btn:active { transform: scale(0.96); }
 
-.theme-icon--sun { display: none; }
-[data-theme="dark"] .theme-icon--sun { display: block; }
-[data-theme="dark"] .theme-icon--moon { display: none; }
-
 .menu-toggle { display: inline-flex; }
 @media (min-width: 48rem) { .menu-toggle { display: none; } }
 
@@ -368,19 +372,13 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
-  background-color: var(--bg);
-  color: var(--fg);
-  border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
+  background-color: var(--color-navy);
+  color: var(--color-white);
+  border: 1.5px solid color-mix(in srgb, var(--color-white) 28%, transparent);
   border-radius: var(--radius-panel);
   padding: 1.15rem 1.25rem;
   min-height: 4.25rem;
   transition: border-color 200ms var(--ease), transform 160ms var(--ease);
-}
-
-[data-theme="light"] .mobile-link {
-  background-color: var(--color-white);
-  border-color: color-mix(in srgb, var(--color-navy) 16%, transparent);
-  box-shadow: 0 12px 26px -22px rgba(27, 42, 74, 0.2);
 }
 
 .mobile-link:hover,
@@ -432,12 +430,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   transform: translate(2px, -2px);
 }
 
-[data-theme="light"] .mobile-link:hover .mobile-arrow,
-[data-theme="light"] .mobile-link:active .mobile-arrow {
-  background-color: var(--color-navy);
-  color: var(--color-white);
-}
-
 .mobile-drawer-foot {
   display: flex;
   flex-direction: column;
@@ -483,8 +475,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   padding-top: var(--header-h);
   padding-bottom: 1.5rem;
   justify-content: center;
-  /* Subtle single-hue studio depth — no foreign colours, no purple/cyan slop */
-  background: radial-gradient(circle at 74% 52%, var(--bg) 0%, var(--bg-step) 82%);
+  background-color: var(--color-navy);
 }
 
 @media (min-width: 60rem) and (min-height: 44rem) {
@@ -560,12 +551,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font-size: clamp(1.0625rem, 1.38vw, 1.3rem);
   font-weight: 400;
   line-height: 1.58;
-  color: color-mix(in srgb, var(--fg) 78%, transparent);
+  color: var(--fg);
   max-width: 44ch;
-}
-
-[data-theme="light"] .hero-lead {
-  color: color-mix(in srgb, var(--color-navy) 84%, transparent);
 }
 
 .hero-lead-strong {
@@ -668,10 +655,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   z-index: 1;
 }
 
-[data-theme="light"] .problem-panel {
+.scene--light .problem-panel {
   background-color: var(--color-white);
-  border-color: color-mix(in srgb, var(--color-navy) 18%, transparent);
-  box-shadow: 0 20px 44px -28px rgba(27, 42, 74, 0.22);
+  border: 1.5px solid var(--color-navy);
 }
 
 .night-watch {
@@ -715,7 +701,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   stroke-linejoin: round;
 }
 
-[data-theme="light"] .nw-cloud {
+.scene--light .nw-cloud {
   fill: var(--color-white);
 }
 
@@ -740,12 +726,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   stroke-linejoin: round;
 }
 
-/* Light Mode: Alternate shield/badge to Deep Navy (#1B2A4A) + checkmark to Beacon Orange (#F26B21) */
-[data-theme="light"] .nw-shield-core {
+/* Light Sections: Alternate shield/badge to Deep Navy (#1B2A4A) + checkmark to Beacon Orange (#F26B21) */
+.scene--light .nw-shield-core {
   fill: var(--color-navy);
 }
 
-[data-theme="light"] .nw-shield-check {
+.scene--light .nw-shield-check {
   stroke: var(--accent);
 }
 
@@ -801,7 +787,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   justify-content: space-between;
   gap: 1.75rem;
   padding: clamp(1.75rem, 3.5vw, 2.75rem);
-  border: 1px solid color-mix(in srgb, var(--fg) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--fg) 32%, transparent);
   border-radius: var(--radius-panel);
   background-color: var(--bg);
   color: var(--fg);
@@ -845,17 +831,6 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .pillar.is-active::after {
   opacity: 0.92;
   transform: scale(1);
-}
-
-[data-theme="light"] .pillar {
-  background-color: var(--bg-step);
-  border-color: color-mix(in srgb, var(--color-navy) 18%, transparent);
-}
-
-[data-theme="light"] .pillar.is-active {
-  background-color: var(--color-white);
-  border-color: var(--accent);
-  box-shadow: 0 22px 44px -28px rgba(27, 42, 74, 0.2);
 }
 
 .pillar-top {
@@ -1050,10 +1025,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   position: relative;
   width: 100%;
   max-width: 66rem;
-  background-color: var(--bg-step);
+  background-color: var(--bg);
   color: var(--fg);
-  border: 1.5px solid color-mix(in srgb, var(--fg) 20%, transparent);
-  box-shadow: 0 24px 48px -28px rgba(8, 14, 28, 0.72);
+  border: 1.5px solid var(--fg);
   border-radius: var(--radius-panel);
   padding: clamp(3.25rem, 5vw, 4.25rem) clamp(2rem, 4.5vw, 4rem) clamp(2.25rem, 4vw, 3.5rem) clamp(2rem, 5vw, 4.75rem);
   display: grid;
@@ -1063,10 +1037,9 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   overflow: visible;
 }
 
-[data-theme="light"] .step-card {
+.scene--light .step-card {
   background-color: var(--color-white);
-  border-color: color-mix(in srgb, var(--color-navy) 22%, transparent);
-  box-shadow: 0 26px 52px -28px rgba(27, 42, 74, 0.24);
+  border-color: var(--color-navy);
 }
 
 /* Clipped bottom-right Beacon Orange circle inside .step-card (keeps .step-big-num unclipped) */
@@ -1139,12 +1112,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   font-size: clamp(1.0625rem, 1.4vw, 1.325rem);
   font-weight: 400;
   line-height: 1.52;
-  color: color-mix(in srgb, var(--fg) 80%, transparent);
+  color: var(--fg);
   max-width: 34ch;
-}
-
-[data-theme="light"] .step-desc {
-  color: color-mix(in srgb, var(--color-navy) 84%, transparent);
 }
 
 .step-card-art {
@@ -1189,18 +1158,18 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   stroke-linejoin: round;
 }
 
-[data-theme="light"] .icon-shield-fill {
+.scene--light .icon-shield-fill {
   fill: var(--color-navy);
   stroke: var(--color-navy);
 }
 
-[data-theme="light"] .icon-check-badge,
-[data-theme="light"] .sch-badge-fill {
+.scene--light .icon-check-badge,
+.scene--light .sch-badge-fill {
   fill: var(--color-navy);
 }
 
-[data-theme="light"] .icon-check-inner,
-[data-theme="light"] .sch-check {
+.scene--light .icon-check-inner,
+.scene--light .sch-check {
   stroke: var(--accent);
 }
 
@@ -1399,16 +1368,10 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     width: 14rem;
     z-index: 1;
     background-color: var(--bg);
-    border: 1px solid color-mix(in srgb, var(--fg) 16%, transparent);
+    border: 1.5px solid color-mix(in srgb, var(--fg) 26%, transparent);
     border-radius: var(--radius-panel);
-    opacity: 0.58;
+    opacity: 0.65;
     pointer-events: none;
-  }
-
-  [data-theme="light"] .proof-peek {
-    background-color: var(--bg-step);
-    border-color: color-mix(in srgb, var(--color-navy) 20%, transparent);
-    opacity: 0.85;
   }
 
   .proof-peek--left {
@@ -1427,8 +1390,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   overflow: hidden;
   background-color: var(--bg);
   color: var(--fg);
-  border: 1px solid color-mix(in srgb, var(--fg) 18%, transparent);
-  box-shadow: 0 18px 40px -28px rgba(8, 14, 28, 0.55);
+  border: 1.5px solid color-mix(in srgb, var(--fg) 34%, transparent);
   border-radius: var(--radius-panel);
   padding: clamp(2rem, 4vw, 3.25rem) clamp(1.75rem, 4.5vw, 3.75rem);
   display: grid;
@@ -1436,7 +1398,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   gap: 1.25rem 2rem;
 }
 
-/* Soft Beacon Orange bottom-right corner circle (keeps the Orange ↗ CTA crisp on top) */
+/* Soft Beacon Orange bottom-right corner circle */
 .proof-card::after {
   content: '';
   position: absolute;
@@ -1446,7 +1408,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   height: 11rem;
   border-radius: 50%;
   background-color: var(--accent);
-  opacity: 0.16;
+  opacity: 0.18;
   pointer-events: none;
   z-index: 0;
 }
@@ -1456,17 +1418,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   z-index: 1;
 }
 
-[data-theme="light"] .proof-card {
-  background-color: var(--color-white);
-  border-color: color-mix(in srgb, var(--color-navy) 20%, transparent);
-  box-shadow: 0 22px 48px -28px rgba(27, 42, 74, 0.22);
-}
-
-/* Light Mode: All card bottom-right corner circles alternate to Deep Navy (#1B2A4A) */
-[data-theme="light"] .problem-panel::after,
-[data-theme="light"] .pillar::after,
-[data-theme="light"] .step-card-orb::after,
-[data-theme="light"] .proof-card::after {
+/* Light Sections: Card bottom-right corner circles use Deep Navy (#1B2A4A) */
+.scene--light .problem-panel::after,
+.scene--light .pillar::after,
+.scene--light .step-card-orb::after,
+.scene--light .proof-card::after {
   background-color: var(--color-navy);
 }
 
