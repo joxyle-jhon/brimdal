@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://brimdal.no/sitemap.xml
+Sitemap: https://brimdal.vercel.app/sitemap.xml
