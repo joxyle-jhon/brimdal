@@ -76,7 +76,9 @@
     });
   }
 
-  /* 3. Smooth Anchor Navigation (Closes mobile overlay + resumes Lenis BEFORE scrolling) */
+  /* 3. Smooth Anchor Navigation (Closes mobile overlay + always starts pinned sections at 01) */
+  const pinnedNav = { '#services': null, '#how-it-works': null };
+
   document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
     anchor.addEventListener('click', (e) => {
       const id = anchor.getAttribute('href');
@@ -90,6 +92,20 @@
           lenis.scrollTo(0, { force: true });
         } else {
           window.scrollTo({ top: 0, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+        }
+        return;
+      }
+
+      // Always land pinned sections (#services, #how-it-works) cleanly on slide 01
+      const pinned = pinnedNav[id];
+      if (pinned && pinned.trigger) {
+        if (pinned.reset) pinned.reset();
+        const dest = pinned.trigger.start;
+        if (lenis) {
+          lenis.start();
+          lenis.scrollTo(dest, { force: true });
+        } else {
+          window.scrollTo({ top: dest, behavior: prefersReducedMotion ? 'auto' : 'smooth' });
         }
         return;
       }
@@ -512,6 +528,8 @@
         },
       });
 
+      pinnedNav['#services'] = { trigger: srvTrigger, reset: () => setSrv(0) };
+
       pillars.forEach((pillar, idx) => {
         pillar.addEventListener('click', () => goToSrv(idx, true));
         pillar.addEventListener('keydown', (e) => {
@@ -575,9 +593,13 @@
         // Step 02 exits upward while Step 03 rises forward from the back
         .to(stepSlides[1], { y: -96, scale: 0.95, opacity: 0, duration: 1, ease: 'power2.inOut' }, 1)
         .to(stepSlides[2], { y: 0, scale: 1, opacity: 1, duration: 1, ease: 'power2.inOut' }, 1);
+
+      pinnedNav['#how-it-works'] = { trigger: deckTl.scrollTrigger, reset: () => setStep(0) };
     }
 
     return () => {
+      pinnedNav['#services'] = null;
+      pinnedNav['#how-it-works'] = null;
       document.documentElement.classList.remove('js-services-pinned');
       document.documentElement.classList.remove('js-process-pinned');
     };
