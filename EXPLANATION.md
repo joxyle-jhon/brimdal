@@ -1,21 +1,91 @@
-# Brimdal IT — What I Made, How, and Why
+# BRIMDAL IT
+## Project Documentation: What I Made, How, and Why
+*Digitalfeet Technical Web Designer Test*
 
-**Live site:** https://brimdal-jhonlloyd-omblero.vercel.app/
+---
 
-## What
-A static, responsive one-page homepage for **Brimdal IT** (`index.html`, `styles.css`, `script.js`) deployed on Vercel. It follows every constraint in the brief:
-- **Exact copy:** All 26 strings verbatim, in the original order (verified via automated diff).
-- **3 colours only:** Navy (`#1B2A4A`), Orange (`#F26B21`), and White (`#FAFAFA`), alternating cleanly across sections — zero extra hex codes or greys.
-- **1 font only:** **Schibsted Grotesk** (Norwegian, OFL 1.1).
-- **Production basics:** Responsive from `360px` to `1440px`, accessible (`prefers-reduced-motion`, skip link, semantic landmarks), technical SEO (`JSON-LD`, `robots.txt`, `sitemap.xml`, `1200×630` OG thumbnail, transparent Orange favicon).
+## 1. What I Made
 
-## How
-- **Context-first AI workflow:** Wrote `BRAND.md`, `CONTENT.md`, `DESIGN.md`, and `CLAUDE.md` before coding so the AI worked strictly against the brief.
-- **Lightweight stack:** Plain HTML/CSS/JS with **Lenis** smooth scroll and **GSAP ScrollTrigger** for calm pinned slides (zero frameworks or build step).
-- **Visual & copy QA:** Checked every section in headless Chrome across mobile (`360px`/`390px`), tablet (`768px`), and desktop (`1440px`), and ran a script after edits to confirm zero copy drift.
+I designed and developed a responsive, production-ready, one-page homepage for **Brimdal IT**, a Bergen-based IT security and Microsoft 365 cloud specialist.
 
-## Why
-Brimdal IT's audience is small-business owners who worry about cloud security. The design avoids enterprise clutter and tells a calm, linear story:
-- **Visual storytelling:** An asymmetrical live Cloud + Shield canvas in the Hero, a Night-Cloud emblem for *"keep you up at night"*, interactive scroll/click slides for **What we do** and **Three steps, no surprises**, staggered `120` / `15` proof stats, and an 8-person Bergen orbit for **About us**.
-- **Contrast & restraint:** Alternating Navy ↔ White sections keep body copy at **13.6:1 (AAA)** and CTA buttons (`#1B2A4A` on `#F26B21`) at **4.67:1 (AA)**, reserving Orange for focal moments and actions.
-- **Scope discipline:** Removed an earlier Dark/Light theme toggle and glassmorphism to stay 100% faithful to the brief's strict 3-colour system and keep scroll performance crisp.
+The website was built using:
+- **HTML5** for semantic structure.
+- **CSS3** for styling and responsive layouts.
+- **Vanilla JavaScript** for interactions.
+- **Lenis** for smooth scrolling.
+- **GSAP ScrollTrigger** for scroll-based animations.
+
+### Key Deliverables
+- **Content Accuracy:** All 26 text strings from the brief were preserved word-for-word and verified using an automated Python script.
+- **Brand Consistency:** Strictly followed the three official colours: Navy (`#1B2A4A`), Orange (`#F26B21`), and White (`#FAFAFA`), using only Schibsted Grotesk as the typeface.
+- **Responsiveness:** Tested across `360px`, `390px`, `768px`, `1024px`, and `1440px` screen widths with no horizontal overflow.
+- **SEO Readiness:** Implemented metadata, Schema.org structured data, `robots.txt`, `sitemap.xml`, favicon, and social sharing image.
+
+---
+
+## 2. How I Built It
+
+### Context-First AI Workflow
+Instead of relying on a single AI-generated website prompt, I established project-specific documentation to guide development:
+- **`BRAND.md`:** Defined brand colours, typography, contrast, and logo rules.
+- **`CONTENT.md`:** Stored all 26 original text strings.
+- **`DESIGN.md`:** Established the visual direction, layouts, and animations.
+- **`CLAUDE.md`:** Defined development constraints and quality standards.
+
+I used AI-assisted development alongside manual implementation, testing, and refinement to maintain consistency and control over the final output.
+
+### Testing and Quality Assurance
+I used Playwright with headless Chrome to verify the website across desktop, tablet, and mobile viewports.
+
+I also ran automated content checks after structural changes to ensure the original brief remained intact.
+
+---
+
+## 3. Why I Made These Design Decisions
+
+The website was designed around Brimdal IT's target audience: small-business owners who want reliable cloud services without worrying about security or technical complications.
+
+Rather than using generic technology visuals, I created a calm and cohesive visual experience:
+- **Hero:** An interactive Canvas illustration showing business devices and tools synchronising with a secure central cloud.
+- **The Problem:** A Night-Cloud and Security Shield illustration reinforces security and peace of mind.
+- **What We Do:** An interactive three-pillar layout that adapts between desktop and mobile.
+- **Three Steps:** A depth-stacked card interaction that presents the company's process through scroll-based animations.
+- **What Clients Say:** Large statistics and a testimonial layout that emphasise credibility.
+- **About and Contact:** An eight-person security constellation, followed by a prominent CTA and structured footer.
+
+---
+
+## 4. Accessibility and Technical Decisions
+
+I maintained accessibility and readability within the strict three-colour palette:
+- **Navy and White** provide a `13.6:1` contrast ratio (WCAG AAA).
+- **Navy and Orange** provide a `4.67:1` contrast ratio (WCAG AA).
+- **Orange on White** is reserved for large display text, icons, and visual indicators.
+
+Additional accessibility features include reduced-motion support, semantic HTML, keyboard navigation, a skip-to-content link, and mobile-friendly touch targets.
+
+### Key Trade-offs
+- **No Theme Toggle:** Removed to remain faithful to the original brief and brand system.
+- **No Glassmorphism:** Used solid colour surfaces and clean borders for a more consistent visual identity.
+- **Logo Preparation:** Implemented an SVG logo structure with Schibsted Grotesk typography, ready for replacement with the official logo asset.
+
+---
+
+## 5. Final Outcome
+
+The result is a responsive, brand-consistent homepage that combines clear content presentation, interactive storytelling, and accessible design.
+
+Throughout development, I focused on following the brief accurately while making deliberate UI/UX decisions to create a polished and functional experience.
+
+---
+
+## 6. Project Links
+
+- **Live Website:** https://brimdal-jhonlloyd-omblero.vercel.app
+- **GitHub Repository:** https://github.com/joxyle-jhon/brimdal
+
+The live website is available for review, and the GitHub repository contains the project's source code and implementation.
+
+---
+
+*END OF DOCUMENT*
