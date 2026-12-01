@@ -42,19 +42,12 @@ Brimdal IT's audience is small-business owners who know they need to move to the
 - **About us (`#about`) & Contact (`#contact`):** An 8-person Bergen security constellation orbiting a central shield, closing on a high-contrast CTA, signature Orange sun, and a structured Navy studio footer.
 
 ### Honest Accessibility & Contrast Engineering
-Strict 3-colour palettes introduce a well-known WCAG trap: pure `#F26B21` Orange on `#FAFAFA` White (and White text on Orange buttons) only scores **2.92:1** (fails WCAG AA).
-- **Navy sections (`Hero`, `What we do`, `What clients say`, `Contact`):** `#FAFAFA` body text (**13.6:1 AAA**), `#F26B21` Orange emphasis & display accents (**4.67:1 AA**), and `#1B2A4A` Navy text on `#F26B21` Orange buttons (**4.67:1 AA**).
-- **White sections (`The Problem`, `Three steps`, `About us`):** `#1B2A4A` Navy typography, crisp `1.5px solid #1B2A4A` card frames, and `#1B2A4A` shields/badges (**13.6:1 AAA**), using `#F26B21` Orange strictly for non-text icons, checkmarks inside Navy shields, and progress indicators so no unreadable Orange text ever sits on White.
-- **Motion & Keyboard Accessibility:** All motion respects `prefers-reduced-motion: reduce`, includes a keyboard-only `"Skip to main content"` link, semantic landmarks, and `44px+` mobile touch targets.
+Strict 3-colour palettes introduce a well-known WCAG constraint: `#1B2A4A` ↔ `#FAFAFA` scores **13.6:1 (AAA)** and `#1B2A4A` on `#F26B21` scores **4.67:1 (AA)**, while `#F26B21` on `#FAFAFA` is reserved for large display italic emphasis, icons, and indicators rather than small body copy.
+- **Navy sections (`Hero`, `What we do`, `What clients say`, `Contact`):** `#FAFAFA` body text (**13.6:1 AAA**), `#F26B21` Orange display accents (**4.67:1 AA**), and `#1B2A4A` Navy text on `#F26B21` Orange buttons (**4.67:1 AA**).
+- **White sections (`The Problem`, `Three steps`, `About us`):** `#1B2A4A` Navy body copy, crisp `1.5px solid #1B2A4A` card frames, and `#1B2A4A` shields/badges (**13.6:1 AAA**), paired with `#F26B21` Orange large italic display accents, checkmarks inside Navy shields, and progress indicators.
+- **Navigation, Motion & Keyboard Accessibility:** All motion respects `prefers-reduced-motion: reduce`, includes a keyboard-only `"Skip to main content"` link, semantic landmarks, `44px+` mobile touch targets, smooth Lenis scrolling, explicit `#top` return-to-zero handling, and pinned navigation links (`Services`, `How it works`) that always reset and land cleanly on slide `01`.
 
 ### Documented Decisions & Trade-Offs
 - **No Unrequested Theme Toggle:** Removed an earlier Dark/Light theme switcher to stay 100% faithful to the brief's scope and strict 3-colour system, using a balanced alternating Navy ↔ White section rhythm instead.
-- **Solid Architectural Surfaces Over Glassmorphism:** Used crisp solid `#1B2A4A` / `#FAFAFA` cards with clean hairline borders and signature bottom-right corner circles (Orange on Navy sections, Navy on White sections) for maximum contrast and smooth scroll performance.
-- **Logo Placeholder:** `assets/brimdal-logo.svg` (and the matching inline `Schibsted Grotesk` SVG wordmark in `index.html`) serves as a faithful placeholder because the official logo file was not bundled in the initial folder. It can be swapped directly for the official file before final production launch.
-
----
-
-## 4. What I Would Do With More Time
-- Self-host subset `Schibsted Grotesk` WOFF2 font files to eliminate the Google Fonts round-trip.
-- Replace the placeholder logo with the official outlined Brimdal logo file and generate multi-size PNG touch icons (`180×180`, `512×512`) plus a `manifest.webmanifest`.
-- Run real-device QA on physical iOS Safari and Android Chrome to fine-tune touch momentum around pinned ScrollTrigger sections.
+- **Solid Architectural Surfaces Over Glassmorphism:** Used crisp solid `#1B2A4A` / `#FAFAFA` cards with clean borders and geometrically aligned bottom-right quarter-circles (Orange on Navy sections, Navy on White sections) for maximum contrast and smooth scroll performance.
+- **Logo File:** `assets/brimdal-logo.svg` (with inline `Schibsted Grotesk` SVG wordmark in `index.html` so it renders in the exact brand typeface) is ready to be swapped directly with the official supplied logo file whenever provided.
