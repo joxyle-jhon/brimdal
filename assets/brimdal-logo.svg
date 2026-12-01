@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="164" height="36" viewBox="0 0 164 36" role="img" aria-label="Brimdal">
+  <!-- Placeholder matching brand spec (orange circle + white BRIMDAL wordmark on navy). Replace with official supplied logo file in /assets/. -->
+  <circle cx="18" cy="18" r="14" fill="#F26B21"/>
+  <text x="44" y="24" fill="#FAFAFA" font-family="'Schibsted Grotesk', sans-serif" font-size="20" font-weight="700" letter-spacing="0.08em">BRIMDAL</text>
+</svg>
