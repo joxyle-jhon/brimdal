@@ -54,7 +54,7 @@
   --fg: var(--color-navy);
   --fg-alt: var(--color-white);
   --line: var(--color-navy);
-  --italic-color: var(--color-navy);
+  --italic-color: var(--color-orange);
 }
 
 /* ==========================================================================
