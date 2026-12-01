@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://brimdal.vercel.app/sitemap.xml
+Sitemap: https://brimdal-jhonlloyd-omblero.vercel.app/sitemap.xml

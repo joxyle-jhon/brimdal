@@ -1,6 +1,6 @@
 # Brimdal IT — What I Made, How, and Why
 
-**Live site:** https://brimdal.vercel.app/
+**Live site:** https://brimdal-jhonlloyd-omblero.vercel.app/
 
 ## What
 A static, responsive one-page homepage for **Brimdal IT** (`index.html`, `styles.css`, `script.js`) deployed on Vercel. It follows every constraint in the brief:

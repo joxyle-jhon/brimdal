@@ -2,13 +2,13 @@
 
 A static, production-ready one-page homepage for **Brimdal IT** (Bergen, Norway), built with semantic HTML5, modern CSS, and lightweight vanilla JavaScript (Lenis + GSAP ScrollTrigger). Zero frameworks, zero build step, strict adherence to the three-colour brand system (`#1B2A4A`, `#F26B21`, `#FAFAFA`) in an alternating Navy ↔ White section rhythm, single font family (`Schibsted Grotesk`), and 100% verbatim copy from the brief.
 
-**Live URL:** https://brimdal.vercel.app/
+**Live URL:** https://brimdal-jhonlloyd-omblero.vercel.app/
 
 ---
 
 ## Hand-In Deliverables
 
-1. **Live homepage:** https://brimdal.vercel.app/
+1. **Live homepage:** https://brimdal-jhonlloyd-omblero.vercel.app/
 2. **Project folder & AI context files:** All static site files (`index.html`, `styles.css`, `script.js`, `assets/`) plus all Markdown context files (`BRAND.md`, `CONTENT.md`, `DESIGN.md`, `CLAUDE.md`, `CREDITS.md`) are included in this repository.
 3. **Outcome write-up:** [EXPLANATION.md](./EXPLANATION.md) — explains what was made, how it was built with AI context files and visual QA, and why each design & engineering choice was made.
 
@@ -53,5 +53,5 @@ Open [http://localhost:3000](http://localhost:3000) in your browser. *(Or run `p
 
 Deployed as a zero-build static site on Vercel (`vercel.json` configured with `cleanUrls`, immutable asset caching, and security headers):
 
-- **Production URL:** https://brimdal.vercel.app/
+- **Production URL:** https://brimdal-jhonlloyd-omblero.vercel.app/
 - **CLI redeploy:** `npx vercel --prod` (or automatic deploy on push to `main`).
