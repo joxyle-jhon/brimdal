@@ -1042,11 +1042,11 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   border-color: var(--color-navy);
 }
 
-/* Clipped bottom-right Beacon Orange circle inside .step-card (keeps .step-big-num unclipped) */
+/* Clipped bottom-right corner quarter-circle inside .step-card (keeps .step-big-num unclipped) */
 .step-card-orb {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
+  border-radius: calc(var(--radius-panel) - 1.5px);
   overflow: hidden;
   pointer-events: none;
   z-index: 0;
@@ -1055,8 +1055,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .step-card-orb::after {
   content: '';
   position: absolute;
-  right: -3.5rem;
-  bottom: -3.5rem;
+  right: -4.25rem;
+  bottom: -4.25rem;
   width: 8.5rem;
   height: 8.5rem;
   border-radius: 50%;
@@ -1916,14 +1916,14 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
     max-height: none;
   }
 
-  /* Keep corner circles proportional on phones so they never overlap copy */
+  /* Keep corner circles centered as true quarter-circles on phones */
   .problem-panel::after,
   .pillar::after,
   .step-card-orb::after {
-    width: 5.25rem;
-    height: 5.25rem;
-    right: -2.65rem;
-    bottom: -2.65rem;
+    width: 5.5rem;
+    height: 5.5rem;
+    right: -2.75rem;
+    bottom: -2.75rem;
   }
 
   .proof-card::after {
