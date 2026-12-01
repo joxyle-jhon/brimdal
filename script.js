@@ -38,30 +38,19 @@
     }
   }
 
-  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
-    anchor.addEventListener('click', (e) => {
-      const id = anchor.getAttribute('href');
-      if (!id || id === '#') return;
-      const target = document.querySelector(id);
-      if (!target) return;
-      e.preventDefault();
-      if (lenis) lenis.scrollTo(target, { offset: 0 });
-      else target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
-    });
-  });
-
-  /* 3. Mobile Navigation Overlay */
+  /* 2. Mobile Navigation Overlay */
   const menuToggle = document.querySelector('.menu-toggle');
   const overlay = document.getElementById('mobile-overlay');
 
-  if (menuToggle && overlay) {
-    const closeOverlay = () => {
-      menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Open navigation menu');
-      overlay.hidden = true;
-      if (lenis) lenis.start();
-    };
+  const closeOverlay = () => {
+    if (!menuToggle || !overlay) return;
+    menuToggle.setAttribute('aria-expanded', 'false');
+    menuToggle.setAttribute('aria-label', 'Open navigation menu');
+    overlay.hidden = true;
+    if (lenis) lenis.start();
+  };
 
+  if (menuToggle && overlay) {
     const openOverlay = () => {
       menuToggle.setAttribute('aria-expanded', 'true');
       menuToggle.setAttribute('aria-label', 'Close navigation menu');
@@ -86,6 +75,24 @@
       if (e.key === 'Escape' && !overlay.hidden) { closeOverlay(); menuToggle.focus(); }
     });
   }
+
+  /* 3. Smooth Anchor Navigation (Closes mobile overlay + resumes Lenis BEFORE scrolling) */
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      const id = anchor.getAttribute('href');
+      if (!id || id === '#') return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      if (overlay && !overlay.hidden) closeOverlay();
+      if (lenis) {
+        lenis.start();
+        lenis.scrollTo(target, { offset: 0, force: true });
+      } else {
+        target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth' });
+      }
+    });
+  });
 
   /* 3b. Elevated Live Animated Cloud + Connected Devices Canvas
      - Flowing animated dashed conduits (lineDashOffset)
